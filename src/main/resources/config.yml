@@ -1,0 +1,143 @@
+# ============================================================
+#  Overencumbered - dynamic inventory weight
+# ============================================================
+#  Every item has a weight. The total weight a player carries
+#  is recomputed in real time and compared against their
+#  capacity. Cross a threshold and the player is slowed, then
+#  crushed.
+#
+#  Weights are plain numbers in arbitrary "units" - tune the
+#  whole system with just `capacity` and the tier percentages.
+# ------------------------------------------------------------
+
+prefix: "&8[&6Weight&8] &r"
+
+# Base carrying capacity, in weight units.
+capacity: 1000.0
+
+# Optional per-permission capacity. The highest matching grant wins.
+# (A player with overencumbered.capacity.vip carries up to 1500.)
+capacity-overrides:
+  overencumbered.capacity.vip: 1500.0
+
+# Cosmetic unit shown in the HUD / commands.
+unit: "kg"
+
+# ------------------------------------------------------------------
+#  Weight of items
+# ------------------------------------------------------------------
+# Anything not listed here (or matched by a tag below) uses default-weight.
+default-weight: 0.5
+
+# Exact material -> weight. Highest priority.
+weights:
+  # --- nearly weightless ---
+  minecraft:feather: 0.05
+  minecraft:paper: 0.10
+  minecraft:string: 0.10
+  minecraft:wheat_seeds: 0.05
+  minecraft:torch: 0.10
+  minecraft:stick: 0.20
+  minecraft:redstone: 0.30
+  minecraft:lapis_lazuli: 0.30
+  minecraft:coal: 0.50
+  minecraft:gunpowder: 0.40
+  # --- common bulk ---
+  minecraft:dirt: 0.80
+  minecraft:sand: 0.90
+  minecraft:gravel: 0.90
+  minecraft:stone: 1.00
+  minecraft:cobblestone: 1.00
+  minecraft:deepslate: 1.10
+  minecraft:netherrack: 0.70
+  minecraft:oak_log: 1.50
+  minecraft:obsidian: 4.00
+  # --- ores, ingots and gems ---
+  minecraft:iron_ingot: 4.00
+  minecraft:gold_ingot: 4.00
+  minecraft:copper_ingot: 3.00
+  minecraft:diamond: 4.00
+  minecraft:emerald: 3.00
+  minecraft:netherite_ingot: 8.00
+  minecraft:netherite_scrap: 6.00
+  # --- dense blocks ---
+  minecraft:redstone_block: 6.00
+  minecraft:lapis_block: 6.00
+  minecraft:coal_block: 5.00
+  minecraft:emerald_block: 27.0
+  minecraft:copper_block: 27.0
+  minecraft:iron_block: 36.0
+  minecraft:gold_block: 36.0
+  minecraft:diamond_block: 36.0
+  minecraft:netherite_block: 64.0
+  # --- heavy hardware ---
+  minecraft:anvil: 40.0
+  minecraft:enchanting_table: 25.0
+  minecraft:beacon: 20.0
+  minecraft:ender_chest: 12.0
+  minecraft:chest: 8.00
+  minecraft:hopper: 10.0
+  minecraft:cauldron: 12.0
+  minecraft:shield: 8.00
+  # --- containers ---
+  minecraft:shulker_box: 4.00
+  # --- consumables ---
+  minecraft:golden_apple: 1.00
+  minecraft:enchanted_golden_apple: 2.00
+
+# Tag-based weights (applied when no exact material match exists).
+# Invalid or unknown tags are ignored safely.
+tags:
+  minecraft:logs: 1.50
+  minecraft:planks: 1.00
+  minecraft:wool: 1.00
+  minecraft:leaves: 0.20
+  minecraft:saplings: 0.10
+  minecraft:small_flowers: 0.05
+  minecraft:coals: 0.50
+  minecraft:swords: 6.00
+  minecraft:pickaxes: 6.00
+  minecraft:axes: 6.00
+  minecraft:shovels: 5.00
+  minecraft:hoes: 5.00
+
+# ------------------------------------------------------------------
+#  What counts toward the load
+# ------------------------------------------------------------------
+weigh:
+  inventory: true
+  armor: true
+  offhand: true
+  ender-chest: false
+  # Count the contents of shulker boxes (at a reduced rate), so a
+  # box full of netherite is not "free".
+  shulker-contents: true
+  shulker-contents-factor: 0.5   # 0.0 = box counts as empty, 1.0 = full weight
+  shulker-nesting: 1             # how many shulker layers deep to count
+
+# ------------------------------------------------------------------
+#  Tiers (fraction of capacity)
+# ------------------------------------------------------------------
+tiers:
+  overburdened: 0.5   # >= 50%  -> overburdened
+  crushed: 0.8        # >= 80%  -> crushed
+
+effects:
+  overburdened:
+    slowness-amplifier: 0
+    exhaustion: 0.02      # extra hunger drain per update
+  crushed:
+    slowness-amplifier: 1
+    exhaustion: 0.05
+    block-sprint: true
+    block-jump: true
+    damage: 2.0                 # dealt every interval below
+    damage-interval-seconds: 5
+
+# ------------------------------------------------------------------
+#  HUD
+# ------------------------------------------------------------------
+hud:
+  action-bar: true
+  # How often weight is recalculated, in ticks (10 = twice a second).
+  update-interval-ticks: 10

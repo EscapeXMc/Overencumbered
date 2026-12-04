@@ -1,0 +1,23 @@
+name: Overencumbered
+version: 1.0.0
+main: com.xryloth.overencumbered.Overencumbered
+api-version: '1.21'
+author: Xryloth
+description: Dynamic inventory weight - every item has heft, and carrying too much slows, then crushes, the player.
+website: https://github.com/EscapeXMc
+commands:
+  overencumbered:
+    description: Inspect and manage inventory weight.
+    usage: /overencumbered <check|top|reload>
+    aliases: [weight, encumbrance, oe]
+    permission: overencumbered.use
+permissions:
+  overencumbered.use:
+    description: View your own weight and the leaderboard.
+    default: true
+  overencumbered.bypass:
+    description: Ignore all weight effects entirely.
+    default: false
+  overencumbered.admin:
+    description: Reload the configuration and inspect other players.
+    default: op

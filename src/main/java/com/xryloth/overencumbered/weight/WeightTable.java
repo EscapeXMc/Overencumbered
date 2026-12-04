@@ -42,7 +42,7 @@ public final class WeightTable {
             return direct;
         }
         for (TagRule rule : this.tagRules) {
-            if (!rule.tag().isTagged((Keyed)material)) continue;
+            if (!rule.tag().isTagged(material)) continue;
             return rule.weight();
         }
         return this.defaultWeight;

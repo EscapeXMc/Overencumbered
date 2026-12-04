@@ -192,7 +192,7 @@ extends JavaPlugin {
         for (Player player : this.getServer().getOnlinePlayers()) {
             ranked.add(Map.entry(player.getName(), this.weightOf(player.getUniqueId())));
         }
-        ranked.sort(Comparator.comparingDouble(entry -> (Double)entry.getValue()).reversed());
+        ranked.sort(Comparator.comparingDouble((Map.Entry<String, Double> entry) -> entry.getValue()).reversed());
         if (ranked.size() > limit) {
             return ranked.subList(0, limit);
         }
